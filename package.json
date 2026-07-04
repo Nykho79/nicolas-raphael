@@ -6,12 +6,16 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "pnpm run build && wrangler dev",
+    "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "11",
     "@astrojs/tailwind": "^5.1.0",
     "astro": "^4.16.18",
     "tailwindcss": "^3.4.17"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "wrangler": "^4.107.0"
+  }
 }
