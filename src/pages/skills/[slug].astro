@@ -1,0 +1,54 @@
+﻿---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import SkillPill from "../../components/SkillPill.astro";
+import { navItems } from "../../data/site";
+
+export async function getStaticPaths() {
+  const skills = await getCollection("skills");
+  return skills.map((skill) => ({
+    params: { slug: skill.slug },
+    props: { skill },
+  }));
+}
+
+const { skill } = Astro.props;
+const { Content } = await skill.render();
+---
+
+<BaseLayout title={`${skill.data.title} - Compétence`}>
+  <Navbar items={navItems} />
+  <main>
+    <article class="section-shell-lg">
+      <header class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.22em] text-gold">Compétence</p>
+        <h1 class="mt-5 font-display text-5xl font-semibold leading-tight text-ivory sm:text-7xl">{skill.data.title}</h1>
+        <p class="mt-6 text-lg leading-8 text-ivory/70">{skill.data.summary}</p>
+      </header>
+      <div class="mt-14 grid gap-6 lg:grid-cols-2">
+        <section class="surface-card p-6">
+          <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-gold">Livrables</h2>
+          <ul class="mt-6 grid gap-3 text-sm leading-7 text-ivory/70">
+            {skill.data.deliverables.map((item) => <li class="border-t border-line pt-3">{item}</li>)}
+          </ul>
+        </section>
+        <section class="surface-card p-6">
+          <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-gold">Outils</h2>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {skill.data.tools.map((tool) => <SkillPill label={tool} />)}
+          </div>
+        </section>
+      </div>
+      <div class="prose prose-invert mt-14 max-w-3xl prose-p:text-ivory/72 prose-p:leading-8">
+        <Content />
+      </div>
+    </article>
+  </main>
+  <Footer items={navItems} />
+</BaseLayout>
+
+
+
+

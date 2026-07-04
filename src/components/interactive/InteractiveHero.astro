@@ -1,0 +1,212 @@
+﻿---
+---
+
+<section class="interactive-hero section-shell-lg overflow-hidden">
+  <div class="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr]">
+    <div>
+      <p class="meta-label-gold">Expérience interactive</p>
+      <h1 class="mt-5 max-w-4xl font-display text-5xl font-semibold leading-tight text-balance text-ivory sm:text-7xl">
+        De l'idée au système digital
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-ivory/72">
+        Une démonstration interactive de ma manière de clarifier, structurer, produire et améliorer un projet digital.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a class="button-primary px-6 py-4" href="#experience-method">Explorer la méthode</a>
+        <a class="button-secondary px-6 py-4" href="#experience-proof">Ce que la page démontre</a>
+      </div>
+    </div>
+
+    <div class="hero-system" data-parallax-surface aria-hidden="true">
+      <div class="system-orbit">
+        <span class="system-block block-a">idée</span>
+        <span class="system-block block-b">public</span>
+        <span class="system-block block-c">preuve</span>
+        <span class="system-block block-d">parcours</span>
+        <span class="system-block block-e">outil</span>
+        <span class="system-block block-f">mesure</span>
+      </div>
+      <div class="system-stack">
+        <span>clarifier</span>
+        <span>structurer</span>
+        <span>produire</span>
+        <span>améliorer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .interactive-hero {
+    min-height: calc(100svh - 5rem);
+    display: grid;
+    align-items: center;
+  }
+
+  .hero-system {
+    position: relative;
+    min-height: 34rem;
+    overflow: hidden;
+    border: 1px solid rgba(248, 246, 241, 0.16);
+    background:
+      radial-gradient(circle at 24% 18%, rgba(200, 169, 107, 0.18), transparent 28%),
+      radial-gradient(circle at 82% 74%, rgba(175, 208, 186, 0.12), transparent 30%),
+      linear-gradient(135deg, rgba(13, 42, 58, 0.95), rgba(8, 29, 42, 0.88));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+    transform-style: preserve-3d;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .hero-system::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(248, 246, 241, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(248, 246, 241, 0.055) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+    transform: translate(var(--pan-x, 0px), var(--pan-y, 0px));
+    transition: transform 180ms ease;
+  }
+
+  .hero-system::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(200, 169, 107, 0.24), transparent 34%);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .hero-system.is-interacting {
+    border-color: rgba(200, 169, 107, 0.5);
+    box-shadow: 0 32px 96px rgba(0, 0, 0, 0.3), 0 0 50px rgba(200, 169, 107, 0.1);
+    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  }
+
+  .hero-system.is-interacting::after {
+    opacity: 1;
+  }
+
+  .system-orbit {
+    position: absolute;
+    inset: 2rem;
+    transform: translate(var(--orbit-x, 0px), var(--orbit-y, 0px));
+    transition: transform 180ms ease;
+  }
+
+  .system-block {
+    position: absolute;
+    display: inline-flex;
+    min-width: 5.6rem;
+    justify-content: center;
+    border: 1px solid rgba(248, 246, 241, 0.2);
+    background: rgba(8, 29, 42, 0.74);
+    padding: 0.65rem 0.8rem;
+    color: rgba(248, 246, 241, 0.78);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: organize-block 900ms ease-out both;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .hero-system.is-interacting .system-block {
+    border-color: rgba(200, 169, 107, 0.52);
+    background: rgba(13, 42, 58, 0.88);
+  }
+
+  .block-a { left: 5%; top: 10%; --x: 5.5rem; --y: 5.2rem; }
+  .block-b { right: 8%; top: 7%; --x: -5.8rem; --y: 5.8rem; animation-delay: 80ms; }
+  .block-c { left: 20%; top: 44%; --x: 4.4rem; --y: 0; animation-delay: 120ms; }
+  .block-d { right: 4%; top: 44%; --x: -5rem; --y: 0; animation-delay: 160ms; }
+  .block-e { left: 8%; bottom: 11%; --x: 5.2rem; --y: -5.4rem; animation-delay: 200ms; }
+  .block-f { right: 18%; bottom: 9%; --x: -4.4rem; --y: -5.6rem; animation-delay: 240ms; }
+
+  .system-stack {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    width: min(19rem, calc(100% - 4rem));
+    gap: 0.5rem;
+    transform: translate(calc(-50% + var(--pan-x, 0px)), calc(-50% + var(--pan-y, 0px)));
+    transition: transform 180ms ease;
+  }
+
+  .system-stack span {
+    border: 1px solid rgba(200, 169, 107, 0.42);
+    background: rgba(200, 169, 107, 0.1);
+    padding: 0.85rem 1rem;
+    color: #f8f6f1;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    animation: stack-in 620ms ease-out both;
+  }
+
+  .system-stack span:nth-child(2) { animation-delay: 120ms; }
+  .system-stack span:nth-child(3) { animation-delay: 220ms; }
+  .system-stack span:nth-child(4) { animation-delay: 320ms; }
+
+  @keyframes organize-block {
+    from {
+      opacity: 0;
+      transform: translate3d(var(--x, 0), var(--y, 18px), 0) scale(0.96);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes stack-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .interactive-hero {
+      min-height: auto;
+    }
+
+    .hero-system {
+      min-height: 24rem;
+    }
+
+    .system-orbit {
+      inset: 1rem;
+    }
+
+    .system-block {
+      min-width: 4.8rem;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.64rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-system,
+    .hero-system::before,
+    .system-orbit,
+    .system-stack,
+    .system-block,
+    .system-stack span {
+      transform: none;
+      transition: none;
+      animation: none;
+    }
+  }
+</style>
+

@@ -1,0 +1,28 @@
+﻿---
+import { interactiveProofs } from "../../data/interactiveExperience";
+---
+
+<section id="experience-proof" class="section-shell border-y border-line bg-midnightSoft/72" data-reveal>
+  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+    <div>
+      <p class="meta-label-gold">Ce que cette expérience démontre</p>
+      <h2 class="mt-4 font-display text-4xl font-semibold leading-tight text-ivory sm:text-5xl">
+        Une démonstration de méthode, pas un effet gratuit.
+      </h2>
+      <p class="mt-5 text-base leading-8 text-ivory/70">
+        La page sert à montrer comment une idée complexe peut devenir une expérience claire, lisible, responsive et crédible.
+      </p>
+    </div>
+
+    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {interactiveProofs.map((proof, index) => (
+        <li class="border border-line bg-midnight px-4 py-4">
+          <span class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-gold">{String(index + 1).padStart(2, "0")}</span>
+          <p class="mt-3 text-sm font-semibold leading-6 text-ivory">{proof}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+

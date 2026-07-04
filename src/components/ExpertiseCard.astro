@@ -1,0 +1,18 @@
+﻿---
+const { title, description, meta, index, href = "#expertises" } = Astro.props;
+---
+
+<a href={href} class="surface-card-link bg-midnight/54 p-6 hover:bg-midnightSoft">
+  <div class="mb-10 flex items-center justify-between">
+    <span class="font-mono text-xs text-gold">0{index + 1}</span>
+    <span class="h-2 w-2 bg-blueSoft"></span>
+  </div>
+  <p class="font-mono text-xs uppercase tracking-[0.18em] text-ivory/48">{meta}</p>
+  <h3 class="mt-4 text-xl font-semibold text-ivory">{title}</h3>
+  <p class="mt-4 text-sm leading-7 text-ivory/65">{description}</p>
+</a>
+
+
+
+
+

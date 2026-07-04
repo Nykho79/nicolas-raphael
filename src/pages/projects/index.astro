@@ -1,0 +1,43 @@
+﻿---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import ProjectFilterGrid from "../../components/ProjectFilterGrid.astro";
+import { navItems } from "../../data/site";
+import { additionalProjectCards, toProfessionalProjectCard } from "../../data/projectCards";
+import { projectSkillFilters } from "../../data/projectFilters";
+
+const projects = await getCollection("projects");
+const projectCards = [
+  ...projects
+    .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year)
+    .map((project) => toProfessionalProjectCard(project)),
+  ...additionalProjectCards,
+];
+---
+
+<BaseLayout title="Réalisations - Nicolas Raphaël">
+  <Navbar items={navItems} />
+  <main>
+    <section class="section-shell-lg">
+      <div class="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+        <div>
+          <p class="font-mono text-xs font-medium uppercase tracking-[0.22em] text-gold">Réalisations</p>
+          <h1 class="mt-5 font-display text-4xl font-semibold leading-tight text-ivory sm:text-6xl">Des preuves professionnelles, pas de simples vignettes.</h1>
+        </div>
+        <p class="max-w-2xl text-base leading-8 text-ivory/68 lg:justify-self-end">
+          Filtre les projets par compétence démontrée pour vérifier rapidement les preuves : IA appliquée, marketing digital, formation, no-code, contenus, UX, automatisation, accompagnement, management ou écriture.
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <ProjectFilterGrid projects={projectCards} filters={projectSkillFilters} compact />
+      </div>
+    </section>
+  </main>
+  <Footer items={navItems} />
+</BaseLayout>
+
+
+

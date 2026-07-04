@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import SkillPill from "../components/SkillPill.astro";
+import { navItems } from "../data/site";
+import { resources } from "../data/contact";
+
+const blocks = [
+  {
+    title: "Hôtellerie — 10 ans d'expérience opérationnelle et managériale",
+    text: "France & international — progression de réceptionniste à directeur d'hôtel. Relation client, gestion d'équipe, standards qualité, coordination opérationnelle, résolution de problèmes, organisation, adaptation interculturelle et pilotage terrain.",
+    tags: ["Service client", "Management", "Opérations", "Qualité", "Priorités"],
+  },
+  {
+    title: "Accompagnement humain & pédagogie",
+    text: "Expérience en massage bien-être, formation de praticiens et hypnothérapie, mobilisée aujourd'hui dans un cadre non clinique : accompagnement, pédagogie, clarification des blocages, décision, passage à l'action et création d'outils d'introspection.",
+    tags: ["Cadre non clinique", "Écoute", "Posture", "Changement", "Passage à l'action"],
+  },
+  {
+    title: "Entrepreneuriat digital & formation",
+    text: "Création de Massage Lazarus, production de formations, pages de vente, tunnels email, ressources gratuites, contenus, workbooks, accompagnement de praticiens et offres structurées.",
+    tags: ["Formation", "Pages de vente", "Tunnels", "Contenus", "Accompagnement"],
+  },
+  {
+    title: "Mentorat LiveMentor & accompagnement d'entrepreneurs",
+    text: "Rôle actuel de mentor auprès de LiveMentor : accompagnement d'entrepreneurs et d'indépendants sur la clarification d'offre, la stratégie de visibilité, le développement commercial, la structuration d'activité et le diagnostic de situation.",
+    tags: ["Mentorat", "Clarification d'offre", "Visibilité", "Développement commercial", "Diagnostic"],
+  },  {
+    title: "Systèmes digitaux & IA appliquée",
+    text: "Conception de prototypes, assistants IA, diagnostics, workflows, outils no-code, sites WordPress, systèmes de contenu et supports digitaux orientés usage réel.",
+    tags: ["IA appliquée", "WordPress", "No-code", "Prototypes", "Workflows"],
+  },
+];
+---
+
+<BaseLayout title="CV - Nicolas Raphaël">
+  <Navbar items={navItems} />
+  <main class="section-shell-lg">
+    <SectionHeader
+      tag="h1"
+      label="CV"
+      title="Un profil hybride orienté systèmes, contenus et expérience client."
+      text="Le parcours rassemble terrain opérationnel, accompagnement humain, mentorat LiveMentor, entrepreneuriat, formation digitale et IA appliquée. L'objectif n'est pas de multiplier les casquettes, mais de produire des dispositifs clairs et utilisables."
+    />
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="button-primary px-5 py-3" href={resources.cvPdf} download>Télécharger le CV en PDF</a>
+      <a class="button-secondary px-5 py-3" href="/#contact">Me contacter</a>
+    </div>
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      {blocks.map((block) => (
+        <section class="surface-card p-6">
+          <h2 class="text-2xl font-semibold text-ivory">{block.title}</h2>
+          <p class="mt-4 text-sm leading-7 text-ivory/66">{block.text}</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {block.tags.map((tag) => <SkillPill label={tag} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+  <Footer items={navItems} />
+</BaseLayout>
+
+
+

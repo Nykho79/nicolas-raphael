@@ -1,0 +1,545 @@
+﻿---
+import InteractiveHero from "./InteractiveHero.astro";
+import InteractiveScene from "./InteractiveScene.astro";
+import InteractiveProofGrid from "./InteractiveProofGrid.astro";
+import { interactiveScenes } from "../../data/interactiveExperience";
+---
+
+<div class="experience-shell" data-interactive-experience>
+  <InteractiveHero />
+
+  <nav class="experience-nav" aria-label="Navigation de l'expérience interactive" data-experience-nav>
+    <div class="experience-nav-track" aria-hidden="true"><span></span></div>
+    <ol>
+      {interactiveScenes.map((scene) => (
+        <li>
+          <a href={`#scene-${scene.kind}`} data-nav-link={scene.kind}>
+            <span>{scene.step}</span>
+            {scene.title}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <section id="experience-method" class="section-shell border-y border-line bg-midnightSoft/58" data-reveal>
+    <div class="max-w-3xl">
+      <p class="meta-label-gold">Méthode</p>
+      <h2 class="mt-4 font-display text-4xl font-semibold leading-tight text-ivory sm:text-5xl">
+        Cinq étapes pour passer d'une matière floue à un système digital exploitable.
+      </h2>
+      <p class="mt-5 text-base leading-8 text-ivory/70">
+        Chaque scène illustre une compétence concrète : cadrer le besoin, ordonner l'information, produire des supports, automatiser avec discernement puis améliorer à partir de signaux utiles.
+      </p>
+    </div>
+  </section>
+
+    <div class="experience-scenes" data-guide-stage>
+  <svg class="experience-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="experience-guide-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#c8a96b" stop-opacity="0.18" />
+        <stop offset="38%" stop-color="#c8a96b" stop-opacity="0.86" />
+        <stop offset="72%" stop-color="#afd0ba" stop-opacity="0.74" />
+        <stop offset="100%" stop-color="#f8f6f1" stop-opacity="0.38" />
+      </linearGradient>
+    </defs>
+    <path class="experience-guide-shadow" d="M 72 9 C 36 16 30 24 29 30 C 28 39 72 39 73 50 C 74 61 28 60 28 70 C 28 80 66 79 72 91" />
+    <path class="experience-guide-base" d="M 72 9 C 36 16 30 24 29 30 C 28 39 72 39 73 50 C 74 61 28 60 28 70 C 28 80 66 79 72 91" />
+    <path class="experience-guide-path" data-guide-path pathLength="1" d="M 72 9 C 36 16 30 24 29 30 C 28 39 72 39 73 50 C 74 61 28 60 28 70 C 28 80 66 79 72 91" />
+    <g class="experience-guide-nodes">
+      <circle cx="72" cy="9" r="1.05" />
+      <circle cx="29" cy="30" r="1.05" />
+      <circle cx="73" cy="50" r="1.05" />
+      <circle cx="28" cy="70" r="1.05" />
+      <circle cx="72" cy="91" r="1.05" />
+    </g>
+    <g class="experience-guide-head" data-guide-head transform="translate(72 9)">
+      <circle class="experience-guide-head-ring" cx="0" cy="0" r="3.05" />
+      <g class="experience-guide-head-globe">
+        <circle class="experience-guide-head-sphere" cx="0" cy="0" r="2.15" />
+        <ellipse class="experience-guide-head-line" cx="0" cy="0" rx="0.82" ry="2.15" />
+        <ellipse class="experience-guide-head-line" cx="0" cy="0" rx="1.68" ry="2.15" />
+        <path class="experience-guide-head-line" d="M -1.92 -0.72 C -0.74 -0.42 0.74 -0.42 1.92 -0.72" />
+        <path class="experience-guide-head-line" d="M -2.15 0 C -0.78 0.28 0.78 0.28 2.15 0" />
+        <path class="experience-guide-head-line" d="M -1.92 0.72 C -0.74 0.42 0.74 0.42 1.92 0.72" />
+      </g>
+    </g>
+  </svg>
+    {interactiveScenes.map((scene, index) => <InteractiveScene scene={scene} reverse={index % 2 === 1} />)}
+  </div>
+
+  <InteractiveProofGrid />
+
+  <section class="section-shell" data-reveal>
+    <div class="grid gap-8 border border-line bg-midnightSoft p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+      <div>
+        <p class="meta-label-gold">Suite logique</p>
+        <h2 class="mt-4 font-display text-4xl font-semibold leading-tight text-ivory sm:text-5xl">
+          Voir les preuves concrètes derrière la méthode.
+        </h2>
+        <p class="mt-5 max-w-2xl text-base leading-8 text-ivory/70">
+          Les réalisations détaillées montrent les pages, tunnels, contenus, supports, diagnostics et prototypes produits dans des contextes réels.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
+        <a class="button-primary px-6 py-4" href="/projects/">Voir mes réalisations</a>
+        <a class="button-secondary px-6 py-4" href="/#contact">Me contacter</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-interactive-experience]");
+    if (!root) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const scenes = Array.from(root.querySelectorAll("[data-scene-target]"));
+    const links = Array.from(root.querySelectorAll("[data-nav-link]"));
+    const surfaces = Array.from(root.querySelectorAll("[data-parallax-surface]"));
+    const revealTargets = Array.from(root.querySelectorAll("[data-reveal]"));
+    const guidePath = root.querySelector("[data-guide-path]");
+    const guideHead = root.querySelector("[data-guide-head]");
+    const guideLength = guidePath && "getTotalLength" in guidePath ? guidePath.getTotalLength() : 0;
+    const guideStops = [0.03, 0.27, 0.5, 0.73, 0.96];
+    let activeGuideIndex = -1;
+    let ticking = false;
+
+    root.classList.add("has-runtime");
+    document.documentElement.classList.add("js-reveal");
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealTargets.forEach((target) => target.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
+      );
+      revealTargets.forEach((target) => revealObserver.observe(target));
+    }
+
+    function clamp(value, min = 0, max = 1) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function ease(value) {
+      return value * value * (3 - 2 * value);
+    }
+
+    function updateSceneProgress() {
+      const viewport = window.innerHeight || 1;
+      const documentHeight = Math.max(document.documentElement.scrollHeight - viewport, 1);
+      const progressValue = clamp(window.scrollY / documentHeight);
+      root.style.setProperty("--experience-progress", progressValue.toFixed(4));
+      root.style.setProperty("--experience-progress-width", `${Math.round(progressValue * 10000) / 100}%`);
+
+      if (scenes.length > 1) {
+        const firstRect = scenes[0].getBoundingClientRect();
+        const lastRect = scenes[scenes.length - 1].getBoundingClientRect();
+        const guideStart = window.scrollY + firstRect.top - viewport * 0.72;
+        const guideEnd = window.scrollY + lastRect.bottom - viewport * 0.42;
+        const guideProgress = ease(clamp((window.scrollY - guideStart) / Math.max(guideEnd - guideStart, 1)));
+        root.style.setProperty("--guide-progress", guideProgress.toFixed(4));
+        root.style.setProperty("--guide-opacity", (0.18 + guideProgress * 0.82).toFixed(3));
+        root.style.setProperty("--guide-mobile-opacity", (0.1 + guideProgress * 0.48).toFixed(3));
+        root.style.setProperty("--guide-node-opacity", (guideProgress * 0.78).toFixed(3));
+        root.style.setProperty("--guide-head-opacity", guideProgress > 0.015 && guideProgress < 0.995 ? "1" : "0");
+
+        if (!reduceMotion && guidePath && guideHead && guideLength) {
+          const headPoint = guidePath.getPointAtLength(guideLength * guideProgress);
+          guideHead.setAttribute("transform", `translate(${headPoint.x.toFixed(2)} ${headPoint.y.toFixed(2)})`);
+
+          const nextGuideIndex = guideProgress > 0.015 && guideProgress < 0.995
+            ? guideStops.reduce((current, stop, index) => guideProgress >= stop ? index : current, -1)
+            : -1;
+
+          if (nextGuideIndex !== activeGuideIndex) {
+            activeGuideIndex = nextGuideIndex;
+            scenes.forEach((scene, index) => {
+              const isHit = index === activeGuideIndex;
+              scene.toggleAttribute("data-guide-hit", isHit);
+              scene.removeAttribute("data-guide-pulse");
+
+              if (isHit) {
+                void scene.offsetWidth;
+                scene.setAttribute("data-guide-pulse", "");
+                window.setTimeout(() => scene.removeAttribute("data-guide-pulse"), 900);
+              }
+            });
+          }
+        }
+      }
+
+      let activeKind = scenes[0]?.getAttribute("data-scene-kind") || "";
+      let activeDistance = Infinity;
+
+      scenes.forEach((scene) => {
+        const rect = scene.getBoundingClientRect();
+        const raw = clamp((viewport * 0.88 - rect.top) / (viewport * 0.86 + rect.height));
+        const progress = ease(raw);
+        const depth = Math.round(progress * 56);
+        const inverse = 1 - progress;
+        const scale = (0.86 + progress * 0.14).toFixed(3);
+        const coreScale = (0.74 + progress * 0.28).toFixed(3);
+        const panelRise = Math.round(inverse * 54);
+        const scatter = Math.round(inverse * 82);
+        const lineScale = Math.max(progress, 0.04).toFixed(3);
+        const ringRotation = Math.round(progress * 520);
+        const glow = (0.2 + progress * 0.8).toFixed(3);
+        const border = (0.28 + progress * 0.5).toFixed(3);
+        const halo = (0.04 + progress * 0.2).toFixed(3);
+        const fade = (0.16 + progress * 0.84).toFixed(3);
+        const ambient = (0.08 + progress * 0.28).toFixed(3);
+        const gridPan = Math.round(progress * -34);
+        const gridScale = (1 + progress * 0.035).toFixed(3);
+        const visualLift = Math.round(inverse * 20);
+        const loopRotation = Math.round(progress * 86);
+        const distance = Math.abs(rect.top + rect.height * 0.42 - viewport * 0.45);
+
+        scene.style.setProperty("--scene-progress", progress.toFixed(4));
+        scene.style.setProperty("--scene-depth", `${depth}px`);
+        scene.style.setProperty("--scene-glow", glow);
+        scene.style.setProperty("--scene-border", border);
+        scene.style.setProperty("--scene-halo", halo);
+        scene.style.setProperty("--scene-ambient", ambient);
+        scene.style.setProperty("--scene-grid-pan", `${gridPan}px`);
+        scene.style.setProperty("--scene-grid-scale", gridScale);
+        scene.style.setProperty("--visual-lift", `${visualLift}px`);
+        scene.style.setProperty("--scene-fade", fade);
+        scene.style.setProperty("--panel-transform", `translateY(${panelRise}px) translateZ(${depth}px) scale(${scale})`);
+        scene.style.setProperty("--core-transform", `translate(-50%, -50%) translateZ(${depth + 14}px) scale(${coreScale})`);
+        scene.style.setProperty("--center-card-transform", `translateX(-50%) translateY(${panelRise}px) translateZ(${depth}px) scale(${scale})`);
+        scene.style.setProperty("--center-node-transform", `translateX(-50%) translateY(${panelRise}px) translateZ(${depth}px) scale(${scale})`);
+        scene.style.setProperty("--line-transform", `scaleX(${lineScale})`);
+        scene.style.setProperty("--ring-transform", `translate(-50%, -50%) rotate(${ringRotation}deg) scale(${(0.82 + progress * 0.2).toFixed(3)})`);
+        scene.style.setProperty("--loop-transform", `translateY(-50%) rotate(${loopRotation}deg) scale(${(0.9 + progress * 0.1).toFixed(3)})`);
+        scene.style.setProperty("--metric-one", `${Math.round(30 + progress * 66)}%`);
+        scene.style.setProperty("--metric-two", `${Math.round(14 + progress * 58)}%`);
+        scene.style.setProperty("--chip-1-transform", `translate(${-scatter}px, ${Math.round(-scatter * 0.55)}px) translateZ(${depth}px)`);
+        scene.style.setProperty("--chip-2-transform", `translate(${scatter}px, ${Math.round(-scatter * 0.5)}px) translateZ(${depth}px)`);
+        scene.style.setProperty("--chip-3-transform", `translate(${-Math.round(scatter * 0.75)}px, 0) translateZ(${depth}px)`);
+        scene.style.setProperty("--chip-4-transform", `translate(${Math.round(scatter * 0.75)}px, 0) translateZ(${depth}px)`);
+        scene.style.setProperty("--chip-5-transform", `translate(${-scatter}px, ${Math.round(scatter * 0.55)}px) translateZ(${depth}px)`);
+        scene.style.setProperty("--chip-6-transform", `translate(${scatter}px, ${Math.round(scatter * 0.55)}px) translateZ(${depth}px)`);
+        scene.toggleAttribute("data-active", progress > 0.12 && progress < 0.98);
+
+        if (distance < activeDistance) {
+          activeDistance = distance;
+          activeKind = scene.getAttribute("data-scene-kind") || activeKind;
+        }
+      });
+
+      links.forEach((link) => {
+        const isActive = link.getAttribute("data-nav-link") === activeKind;
+        link.classList.toggle("is-active", isActive);
+        if (isActive) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+
+      ticking = false;
+    }
+
+    function requestProgressUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateSceneProgress);
+    }
+
+    if (!reduceMotion) {
+      surfaces.forEach((surface) => {
+        surface.addEventListener("pointermove", (event) => {
+          const rect = surface.getBoundingClientRect();
+          const x = clamp((event.clientX - rect.left) / rect.width);
+          const y = clamp((event.clientY - rect.top) / rect.height);
+          const mx = (x - 0.5) * 2;
+          const my = (y - 0.5) * 2;
+
+          surface.style.setProperty("--spot-x", `${Math.round(x * 100)}%`);
+          surface.style.setProperty("--spot-y", `${Math.round(y * 100)}%`);
+          surface.style.setProperty("--tilt-x", `${(-my * 3.8).toFixed(2)}deg`);
+          surface.style.setProperty("--tilt-y", `${(mx * 4.6).toFixed(2)}deg`);
+          surface.style.setProperty("--pan-x", `${(mx * 10).toFixed(1)}px`);
+          surface.style.setProperty("--pan-y", `${(my * 8).toFixed(1)}px`);
+          surface.style.setProperty("--orbit-x", `${(-mx * 4.5).toFixed(1)}px`);
+          surface.style.setProperty("--orbit-y", `${(-my * 3.6).toFixed(1)}px`);
+          surface.classList.add("is-interacting");
+        });
+
+        surface.addEventListener("pointerleave", () => {
+          surface.style.setProperty("--tilt-x", "0deg");
+          surface.style.setProperty("--tilt-y", "0deg");
+          surface.style.setProperty("--pan-x", "0px");
+          surface.style.setProperty("--pan-y", "0px");
+          surface.style.setProperty("--orbit-x", "0px");
+          surface.style.setProperty("--orbit-y", "0px");
+          surface.classList.remove("is-interacting");
+        });
+      });
+    }
+
+    updateSceneProgress();
+    window.addEventListener("scroll", requestProgressUpdate, { passive: true });
+    window.addEventListener("resize", requestProgressUpdate);
+  })();
+</script>
+
+<style>
+  .experience-shell {
+    --experience-progress: 0;
+    --guide-progress: 0;
+    --guide-opacity: 0.18;
+    position: relative;
+    isolation: isolate;
+  }
+  .experience-scenes {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .experience-scenes :global(.interactive-scene) {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (min-width: 900px) {
+    .experience-scenes :global(.interactive-scene) {
+      min-height: 106svh;
+      display: grid;
+      align-items: center;
+      padding-block: clamp(5rem, 8vh, 7.5rem);
+    }
+  }
+
+  .experience-shell > :not(.experience-guide) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .experience-guide {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    opacity: var(--guide-opacity, 0.18);
+  }
+
+  .experience-guide > path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .experience-guide-shadow {
+    stroke: rgba(0, 0, 0, 0.24);
+    stroke-width: 10;
+    filter: blur(16px);
+  }
+
+  .experience-guide-base {
+    stroke: rgba(248, 246, 241, 0.09);
+    stroke-width: 2;
+  }
+
+  .experience-guide-path {
+    stroke: url(#experience-guide-gradient);
+    stroke-width: 3.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--guide-progress, 0));
+    filter: drop-shadow(0 0 16px rgba(200, 169, 107, 0.22));
+    transition: stroke-dashoffset 120ms linear;
+  }
+
+  .experience-guide-nodes {
+    fill: rgba(200, 169, 107, 0.7);
+    filter: drop-shadow(0 0 10px rgba(200, 169, 107, 0.28));
+    opacity: var(--guide-node-opacity, 0);
+  }
+  .experience-guide-head {
+    opacity: var(--guide-head-opacity, 0);
+    filter: drop-shadow(0 0 16px rgba(200, 169, 107, 0.5));
+    transition: opacity 120ms linear;
+  }
+
+  .experience-guide-head-ring {
+    fill: rgba(200, 169, 107, 0.08);
+    stroke: rgba(200, 169, 107, 0.62);
+    stroke-width: 0.3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: guide-head-pulse 1400ms ease-out infinite;
+  }
+
+  .experience-guide-head-globe {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: guide-globe-turn 4200ms linear infinite;
+  }
+
+  .experience-guide-head-sphere {
+    fill: rgba(8, 29, 42, 0.86);
+    stroke: rgba(248, 246, 241, 0.92);
+    stroke-width: 0.22;
+  }
+
+  .experience-guide-head-line {
+    fill: none;
+    stroke: rgba(200, 169, 107, 0.88);
+    stroke-width: 0.18;
+    stroke-linecap: round;
+  }
+
+  @keyframes guide-head-pulse {
+    0% { opacity: 0.85; transform: scale(0.82); }
+    70% { opacity: 0.18; transform: scale(1.45); }
+    100% { opacity: 0; transform: scale(1.58); }
+  }
+
+  .experience-nav {
+    position: sticky;
+    top: 4.55rem;
+    z-index: 30;
+    border-block: 1px solid rgba(248, 246, 241, 0.12);
+    background: rgba(8, 29, 42, 0.82);
+    backdrop-filter: blur(18px);
+  }
+
+  .experience-nav-track {
+    height: 2px;
+    background: rgba(248, 246, 241, 0.08);
+  }
+
+  .experience-nav-track span {
+    display: block;
+    height: 100%;
+    width: var(--experience-progress-width, 0%);
+    background: linear-gradient(90deg, #c8a96b, rgba(175, 208, 186, 0.9));
+    transition: width 120ms linear;
+  }
+
+  .experience-nav ol {
+    margin: 0 auto;
+    display: flex;
+    max-width: 80rem;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.65rem 1rem;
+    scrollbar-width: none;
+  }
+
+  .experience-nav ol::-webkit-scrollbar {
+    display: none;
+  }
+
+  .experience-nav a {
+    display: inline-flex;
+    min-height: 2.65rem;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    border: 1px solid rgba(248, 246, 241, 0.12);
+    padding: 0.58rem 0.78rem;
+    color: rgba(248, 246, 241, 0.68);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+
+  .experience-nav a span {
+    color: #c8a96b;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+
+  .experience-nav a:hover,
+  .experience-nav a:focus-visible,
+  .experience-nav a.is-active {
+    border-color: rgba(200, 169, 107, 0.62);
+    background: rgba(200, 169, 107, 0.1);
+    color: #f8f6f1;
+    outline: none;
+  }
+
+  .experience-nav a.is-active {
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 768px) {
+    .experience-nav {
+      top: 4.35rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .experience-guide {
+      opacity: var(--guide-mobile-opacity, 0.1);
+    }
+
+    .experience-guide-path {
+      stroke-width: 2.2;
+    }
+
+    .experience-guide-nodes {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .experience-guide,
+    .experience-guide-path,
+    .experience-guide-nodes,
+    .experience-guide-head,
+    .experience-nav-track span,
+    .experience-nav a {
+      transition: none;
+    }
+
+    .experience-guide {
+      opacity: 0.22;
+    }
+
+    .experience-guide-path {
+      stroke-dashoffset: 0;
+    }
+
+    .experience-guide-head {
+      opacity: 0;
+    }
+
+    .experience-guide-head-ring,
+    .experience-guide-head-globe {
+      animation: none;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

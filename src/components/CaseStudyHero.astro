@@ -1,0 +1,31 @@
+﻿---
+const { title, summary, tags = [] } = Astro.props;
+---
+
+<section id="case-study" class="border-y border-line bg-midnightSoft">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[0.22em] text-gold">Étude de cas</p>
+      <h2 class="mt-5 font-display text-4xl font-semibold leading-tight text-ivory sm:text-6xl">{title}</h2>
+      <p class="mt-6 text-lg leading-8 text-ivory/70">{summary}</p>
+      <div class="mt-8 flex flex-wrap gap-2">
+        {tags.map((tag) => <span class="border border-line px-3 py-1 font-mono text-xs text-ivory/74">{tag}</span>)}
+      </div>
+    </div>
+    <div class="border border-line bg-midnight p-5">
+      <div class="aspect-[16/10] bg-[linear-gradient(120deg,rgba(248,246,241,0.08),transparent),radial-gradient(circle_at_78%_24%,rgba(175,208,186,0.22),transparent_28%)] p-6">
+        <div class="grid h-full grid-cols-3 gap-3">
+          <div class="col-span-2 border border-line bg-ivory/8"></div>
+          <div class="grid gap-3">
+            <div class="border border-line bg-gold/20"></div>
+            <div class="border border-line bg-blueSoft/16"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+

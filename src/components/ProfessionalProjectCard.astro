@@ -1,0 +1,95 @@
+---
+const { project, compact = false } = Astro.props;
+const href = project.href ?? "#";
+const ctaLabel = project.ctaLabel ?? "Voir le cas pratique";
+const visibleDeliverables = (project.deliverables ?? []).slice(0, compact ? 3 : 4);
+const visibleTools = (project.tools ?? []).slice(0, compact ? 3 : 4);
+const visibleSkills = (project.skills ?? []).slice(0, compact ? 3 : 4);
+const visibleProofTypes = (project.proofTypes ?? []).slice(0, 3);
+const filterIds = (project.filterIds ?? []).join(" ");
+const logo = project.logo;
+---
+
+<article class="project-card interactive-card group surface-card flex h-full flex-col overflow-hidden hover:border-gold/70 focus-within:border-gold/70" data-category={project.category} data-filters={filterIds}>
+  <a href={href} class="flex h-full flex-col focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-4 focus:ring-offset-midnight" aria-label={`${ctaLabel} : ${project.title}`}>
+    <div class="relative aspect-[16/7] shrink-0 overflow-hidden bg-midnightSoft">
+      {project.cover ? (
+        <img src={project.cover.src} alt={project.cover.alt} class="h-full w-full object-cover opacity-92 transition duration-200 group-hover:opacity-100 motion-reduce:transition-none" loading="lazy" />
+      ) : (
+        <div class="flex h-full items-center justify-center border-b border-line bg-[linear-gradient(135deg,rgba(248,246,241,0.08),transparent_50%)] p-6">
+          <p class="max-w-xs text-center font-display text-3xl leading-tight text-ivory/84">{project.type}</p>
+        </div>
+      )}
+      {project.year && <span class="absolute right-4 top-4 border border-line bg-midnight/88 px-3 py-1 font-mono text-[0.68rem] font-semibold text-ivory">{project.year}</span>}
+    </div>
+
+    <div class="flex flex-1 flex-col p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex flex-wrap items-start gap-2">
+          <span class="badge-gold max-w-full whitespace-normal break-words leading-4">{project.type}</span>
+          {(project.tags ?? []).slice(0, 3).map((tag) => (
+            <span class="badge-soft">{tag}</span>
+          ))}
+        </div>
+        {logo && <img src={logo.src} alt="" class="h-12 w-12 shrink-0 object-contain" loading="lazy" />}
+      </div>
+
+      <h3 class="mt-4 text-2xl font-semibold leading-tight text-ivory">{project.title}</h3>
+      <p class="mt-3 text-sm leading-6 text-ivory/70">{project.summary}</p>
+
+      <div class="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+        <div>
+          <p class="meta-label-gold">Problème</p>
+          <p class="mt-1 text-sm leading-6 text-ivory/76">{project.problem}</p>
+        </div>
+        <div>
+          <p class="meta-label-gold">Solution</p>
+          <p class="mt-1 text-sm leading-6 text-ivory/76">{project.solution}</p>
+        </div>
+      </div>
+
+      <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+        <div>
+          <dt class="meta-label">Rôle</dt>
+          <dd class="mt-1 text-sm leading-6 text-ivory/72">{project.role}</dd>
+        </div>
+        <div>
+          <dt class="meta-label">Contexte</dt>
+          <dd class="mt-1 text-sm leading-6 text-ivory/72">{project.context}</dd>
+        </div>
+      </dl>
+
+      <div class="mt-5">
+        <p class="meta-label">Livrables produits</p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {visibleDeliverables.map((item) => <span class="border border-line px-2.5 py-1 text-xs leading-5 text-ivory/76">{item}</span>)}
+        </div>
+      </div>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div>
+          <p class="meta-label">Compétences</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {visibleSkills.map((skill) => <span class="border border-lineDark bg-midnightSoft px-2.5 py-1 text-xs leading-5 text-ivory/74">{skill}</span>)}
+          </div>
+        </div>
+        <div>
+          <p class="meta-label">Outils</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {visibleTools.map((tool) => <span class="border border-lineDark bg-midnightSoft px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ivory/68">{tool}</span>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 bg-midnightSoft p-3 sm:p-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="meta-label-gold">Preuves disponibles</p>
+          {visibleProofTypes.map((type) => <span class="border border-gold/40 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-gold/90">{type}</span>)}
+        </div>
+        <p class="mt-2 text-sm leading-6 text-ivory/72">{project.proofLabel}</p>
+      </div>
+
+      <p class="mt-auto pt-6 text-sm font-semibold text-gold transition duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">{ctaLabel}</p>
+    </div>
+  </a>
+</article>

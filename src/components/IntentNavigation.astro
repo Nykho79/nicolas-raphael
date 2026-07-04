@@ -1,0 +1,38 @@
+﻿---
+const { items = [] } = Astro.props;
+---
+
+<nav aria-labelledby="intent-heading" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+  <div class="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.22em] text-gold">Navigation par intention</p>
+      <h2 id="intent-heading" class="mt-4 font-display text-3xl font-semibold leading-tight text-ivory sm:text-4xl">Tu veux voir quoi en priorité ?</h2>
+      <p class="mt-5 text-sm leading-7 text-ivory/68 sm:text-base">
+        Choisis l'entrée la plus utile selon ton contexte. Ce bloc complète le menu principal et renvoie vers les sections qui répondent le plus vite à ton besoin.
+      </p>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      {items.map((item) => (
+        <a
+          href={item.href}
+          aria-describedby={`${item.id}-summary`}
+          class="group surface-card-link min-h-[11.5rem] bg-midnight/64 p-4 hover:bg-midnight"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-xs text-gold">{item.order}</span>
+            <span class="border border-lineDark bg-midnightSoft px-2 py-1 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ivory/60">{item.audience}</span>
+          </div>
+          <h3 class="mt-5 text-lg font-semibold leading-snug text-ivory">{item.title}</h3>
+          <p id={`${item.id}-summary`} class="mt-3 text-sm leading-6 text-ivory/66">{item.summary}</p>
+          <span class="mt-auto pt-5 text-sm font-semibold text-gold transition duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">Aller à la section</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+
+
+
+

@@ -1,0 +1,19 @@
+﻿---
+const { title = "Présentation vidéo", duration = "01:30" } = Astro.props;
+---
+
+<figure class="border border-line bg-midnight/62 p-4">
+  <div class="relative flex aspect-video items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_35%,rgba(175,208,186,0.18),transparent_35%),linear-gradient(135deg,rgba(248,246,241,0.08),transparent)]">
+    <button class="flex h-16 w-16 items-center justify-center rounded-full border border-gold/70 bg-midnight/70 text-gold transition duration-150 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gold motion-reduce:transition-none motion-reduce:hover:scale-100" aria-label={`Lire la vidéo : ${title}`}>
+      <span class="ml-1 h-0 w-0 border-y-[10px] border-l-[15px] border-y-transparent border-l-current"></span>
+    </button>
+  </div>
+  <figcaption class="mt-4 flex items-center justify-between text-sm text-ivory/62">
+    <span>{title}</span>
+    <span class="font-mono text-xs">{duration}</span>
+  </figcaption>
+</figure>
+
+
+
+

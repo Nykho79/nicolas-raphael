@@ -1,0 +1,643 @@
+﻿---
+import type { InteractiveSceneKind } from "../../data/interactiveExperience";
+
+type Props = {
+  kind: InteractiveSceneKind;
+};
+
+const { kind } = Astro.props;
+const deliverables = ["page", "email", "workbook", "prototype", "assistant IA", "vidéo"];
+const tools = ["brief", "IA", "Notion", "Make", "contenu", "contrôle"];
+---
+
+<div class={`scene-visual scene-visual-${kind}`} data-interactive-visual data-parallax-surface aria-hidden="true">
+  {kind === "clarify" && (
+    <div class="clarify-stage">
+      {["idée floue", "public", "offre", "preuve", "canal", "objectif"].map((item, index) => (
+        <span class={`clarify-chip chip-${index + 1}`}>{item}</span>
+      ))}
+      <div class="clarify-core">
+        <span>objectif clair</span>
+      </div>
+    </div>
+  )}
+
+  {kind === "structure" && (
+    <div class="flow-stage">
+      <div class="flow-card flow-card-a">Diagnostic</div>
+      <div class="flow-line flow-line-1"></div>
+      <div class="flow-card flow-card-b">Parcours</div>
+      <div class="flow-line flow-line-2"></div>
+      <div class="flow-card flow-card-c">Action</div>
+      <div class="flow-side flow-side-1">Message</div>
+      <div class="flow-side flow-side-2">Preuve</div>
+    </div>
+  )}
+
+  {kind === "produce" && (
+    <div class="deliverable-stage">
+      {deliverables.map((item, index) => (
+        <div class={`deliverable-card deliverable-${index + 1}`}>
+          <span>{item}</span>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {kind === "automate" && (
+    <div class="workflow-stage">
+      <div class="workflow-hub">workflow</div>
+      {tools.map((tool, index) => (
+        <div class={`workflow-node workflow-node-${index + 1}`}>{tool}</div>
+      ))}
+      <span class="workflow-ring"></span>
+    </div>
+  )}
+
+  {kind === "improve" && (
+    <div class="improve-stage">
+      <div class="metric-panel">
+        <span>clarté</span>
+        <strong>82%</strong>
+        <i></i>
+      </div>
+      <div class="metric-panel">
+        <span>friction</span>
+        <strong>-18%</strong>
+        <i></i>
+      </div>
+      <div class="iteration-loop">
+        <span>tester</span>
+        <span>mesurer</span>
+        <span>ajuster</span>
+      </div>
+    </div>
+  )}
+  <span class="scene-shine"></span>
+</div>
+
+<style>
+  .scene-visual {
+    position: relative;
+    min-height: 22rem;
+    overflow: hidden;
+    border: 1px solid rgba(248, 246, 241, 0.16);
+    background:
+      radial-gradient(circle at 20% 18%, rgba(200, 169, 107, 0.16), transparent 28%),
+      linear-gradient(135deg, rgba(13, 42, 58, 0.88), rgba(8, 29, 42, 0.9));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+    transform: perspective(1050px) translateY(var(--visual-lift, 0px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .scene-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(248, 246, 241, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(248, 246, 241, 0.055) 1px, transparent 1px);
+    background-size: 38px 38px;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+    transform: translate(var(--pan-x, 0px), calc(var(--pan-y, 0px) + var(--scene-grid-pan, 0px))) scale(var(--scene-grid-scale, 1));
+    transition: transform 180ms ease;
+  }
+
+  .scene-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(200, 169, 107, 0.32), transparent 32%),
+      linear-gradient(120deg, transparent, rgba(248, 246, 241, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .scene-shine {
+    position: absolute;
+    inset: -24%;
+    z-index: 8;
+    pointer-events: none;
+    background: linear-gradient(
+      112deg,
+      transparent 32%,
+      rgba(248, 246, 241, 0.04) 42%,
+      rgba(200, 169, 107, 0.34) 49%,
+      rgba(248, 246, 241, 0.18) 54%,
+      transparent 68%
+    );
+    mix-blend-mode: screen;
+    opacity: 0;
+    transform: translateX(-86%) rotate(5deg);
+  }
+
+  :global(.interactive-scene[data-active]) .scene-visual {
+    border-color: rgba(200, 169, 107, var(--scene-border, 0.38));
+    box-shadow: 0 30px 92px rgba(0, 0, 0, 0.28), 0 0 42px rgba(200, 169, 107, var(--scene-halo, 0.08));
+  }
+
+  :global(.interactive-scene[data-active]) .scene-visual::after {
+    opacity: var(--scene-ambient, 0.16);
+  }
+
+  :global(.interactive-scene[data-guide-hit]) .scene-visual {
+    border-color: rgba(200, 169, 107, 0.82);
+    box-shadow: 0 34px 100px rgba(0, 0, 0, 0.32), 0 0 58px rgba(200, 169, 107, 0.22);
+  }
+
+  :global(.interactive-scene[data-guide-pulse]) .scene-shine {
+    animation: tile-shine 1250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .scene-visual.is-interacting::after {
+    opacity: 1;
+  }
+
+  .clarify-stage,
+  .flow-stage,
+  .deliverable-stage,
+  .workflow-stage,
+  .improve-stage {
+    position: absolute;
+    inset: 1.5rem;
+  }
+
+  .clarify-chip,
+  .deliverable-card,
+  .workflow-node,
+  .flow-card,
+  .flow-side,
+  .metric-panel,
+  .iteration-loop {
+    position: absolute;
+    border: 1px solid rgba(248, 246, 241, 0.18);
+    background: rgba(8, 29, 42, 0.72);
+    color: rgba(248, 246, 241, 0.82);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: var(--scene-fade, 1);
+    transform: var(--panel-transform, translateZ(var(--scene-depth, 0px)));
+    transition: transform 220ms ease, opacity 220ms ease, border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .scene-visual.is-interacting .clarify-chip,
+  .scene-visual.is-interacting .flow-card,
+  .scene-visual.is-interacting .deliverable-card,
+  .scene-visual.is-interacting .workflow-node,
+  .scene-visual.is-interacting .metric-panel {
+    border-color: rgba(200, 169, 107, 0.56);
+    background: rgba(13, 42, 58, 0.86);
+  }
+
+  .clarify-chip {
+    padding: 0.55rem 0.7rem;
+  }
+
+  .chip-1 { left: 2%; top: 8%; transform: var(--chip-1-transform, var(--panel-transform, none)); }
+  .chip-2 { right: 10%; top: 3%; animation-delay: 70ms; transform: var(--chip-2-transform, var(--panel-transform, none)); }
+  .chip-3 { left: 22%; top: 42%; animation-delay: 140ms; transform: var(--chip-3-transform, var(--panel-transform, none)); }
+  .chip-4 { right: 3%; top: 42%; animation-delay: 210ms; transform: var(--chip-4-transform, var(--panel-transform, none)); }
+  .chip-5 { left: 6%; bottom: 10%; animation-delay: 280ms; transform: var(--chip-5-transform, var(--panel-transform, none)); }
+  .chip-6 { right: 18%; bottom: 6%; animation-delay: 350ms; transform: var(--chip-6-transform, var(--panel-transform, none)); }
+
+  .clarify-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    height: 8.5rem;
+    width: 8.5rem;
+    place-items: center;
+    border: 1px solid rgba(200, 169, 107, 0.7);
+    background: rgba(200, 169, 107, 0.12);
+    color: #c8a96b;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    text-align: center;
+    transform: var(--core-transform, translate(-50%, -50%) translateZ(var(--scene-depth, 0px)));
+  }
+
+  .flow-card {
+    display: grid;
+    min-width: 7.25rem;
+    min-height: 4.2rem;
+    place-items: center;
+    color: #f8f6f1;
+  }
+
+  .flow-card-a { left: 3%; top: 38%; }
+  .flow-card-b { left: 50%; top: 38%; transform: var(--center-card-transform, translateX(-50%) translateZ(var(--scene-depth, 0px))); border-color: rgba(200, 169, 107, 0.58); }
+  .flow-card-c { right: 3%; top: 38%; }
+
+  .flow-line {
+    position: absolute;
+    top: calc(38% + 2.1rem);
+    height: 1px;
+    background: linear-gradient(90deg, rgba(200, 169, 107, 0.2), rgba(200, 169, 107, 0.75));
+    transform-origin: left;
+  }
+
+  .flow-line-1 { left: 29%; width: 18%; transform: var(--line-transform, scaleX(1)); }
+  .flow-line-2 { right: 29%; width: 18%; transform: var(--line-transform, scaleX(1)); }
+  .flow-side { padding: 0.5rem 0.65rem; color: rgba(248, 246, 241, 0.7); }
+  .flow-side-1 { left: 21%; top: 13%; }
+  .flow-side-2 { right: 20%; bottom: 13%; }
+
+  .deliverable-card {
+    display: grid;
+    min-height: 4.5rem;
+    place-items: center;
+    padding: 0.85rem;
+    color: #f8f6f1;
+  }
+
+  .deliverable-1 { left: 3%; top: 10%; width: 28%; }
+  .deliverable-2 { left: 36%; top: 5%; width: 26%; }
+  .deliverable-3 { right: 4%; top: 16%; width: 28%; }
+  .deliverable-4 { left: 12%; bottom: 12%; width: 30%; border-color: rgba(200, 169, 107, 0.55); }
+  .deliverable-5 { left: 48%; bottom: 8%; width: 32%; }
+  .deliverable-6 { right: 8%; top: 48%; width: 24%; }
+
+  .workflow-hub {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    height: 7.5rem;
+    width: 7.5rem;
+    place-items: center;
+    border: 1px solid rgba(200, 169, 107, 0.68);
+    background: rgba(200, 169, 107, 0.12);
+    color: #c8a96b;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transform: var(--core-transform, translate(-50%, -50%) translateZ(var(--scene-depth, 0px)));
+  }
+
+  .workflow-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 15rem;
+    width: 15rem;
+    border: 1px solid rgba(248, 246, 241, 0.14);
+    transform: var(--ring-transform, translate(-50%, -50%));
+  }
+
+  .workflow-node {
+    z-index: 3;
+    min-width: 5.5rem;
+    padding: 0.5rem 0.65rem;
+    text-align: center;
+  }
+
+  .workflow-node-1 { left: 12%; top: 12%; }
+  .workflow-node-2 { left: 50%; top: 0; transform: var(--center-node-transform, translateX(-50%) translateZ(var(--scene-depth, 0px))); }
+  .workflow-node-3 { right: 10%; top: 16%; }
+  .workflow-node-4 { right: 8%; bottom: 17%; }
+  .workflow-node-5 { left: 50%; bottom: 0; transform: var(--center-node-transform, translateX(-50%) translateZ(var(--scene-depth, 0px))); }
+  .workflow-node-6 { left: 8%; bottom: 18%; }
+
+  .workflow-stage::before,
+  .workflow-stage::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 1px;
+    width: 72%;
+    background: rgba(200, 169, 107, 0.34);
+    transform: translate(-50%, -50%) scaleX(var(--scene-progress, 1));
+    transform-origin: center;
+    opacity: var(--scene-fade, 1);
+  }
+
+  .workflow-stage::after {
+    transform: translate(-50%, -50%) rotate(90deg) scaleX(var(--scene-progress, 1));
+    transform-origin: center;
+  }
+
+  .scene-visual.is-interacting .workflow-ring {
+    animation: ring-turn 8s linear infinite;
+    border-color: rgba(200, 169, 107, 0.38);
+  }
+
+  .metric-panel {
+    left: 8%;
+    width: 38%;
+    padding: 1rem;
+  }
+
+  .metric-panel:nth-child(1) { top: 12%; }
+  .metric-panel:nth-child(2) { bottom: 12%; }
+
+  .metric-panel span,
+  .metric-panel strong {
+    display: block;
+  }
+
+  .metric-panel strong {
+    margin-top: 0.45rem;
+    color: #c8a96b;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0;
+  }
+
+  .metric-panel i {
+    display: block;
+    height: 0.35rem;
+    margin-top: 0.85rem;
+    background: linear-gradient(90deg, #c8a96b, rgba(175, 208, 186, 0.86));
+    width: var(--metric-one, 72%);
+    transition: width 260ms ease;
+  }
+
+  .metric-panel:nth-child(2) i {
+    width: var(--metric-two, 46%);
+  }
+
+  .iteration-loop {
+    right: 7%;
+    top: 50%;
+    display: grid;
+    height: 12rem;
+    width: 12rem;
+    place-items: center;
+    border-color: rgba(200, 169, 107, 0.5);
+    border-radius: 999px;
+    transform: var(--loop-transform, translateY(-50%));
+  }
+
+  .iteration-loop span {
+    position: absolute;
+    color: rgba(248, 246, 241, 0.74);
+  }
+
+  .iteration-loop span:nth-child(1) { top: 1.4rem; }
+  .iteration-loop span:nth-child(2) { right: 1rem; bottom: 3.1rem; }
+  .iteration-loop span:nth-child(3) { left: 1rem; bottom: 3.1rem; }
+
+  :global(.js-reveal) :global([data-reveal].is-visible) .clarify-chip {
+    animation: settle-chip 700ms ease-out both;
+  }
+
+  :global(.js-reveal) :global([data-reveal].is-visible) .clarify-core,
+  :global(.js-reveal) :global([data-reveal].is-visible) .flow-card,
+  :global(.js-reveal) :global([data-reveal].is-visible) .workflow-hub {
+    animation: focus-in 560ms ease-out both;
+  }
+
+  :global(.js-reveal) :global([data-reveal].is-visible) .flow-line {
+    animation: draw-line 700ms ease-out both;
+  }
+
+  :global(.js-reveal) :global([data-reveal].is-visible) .deliverable-card,
+  :global(.js-reveal) :global([data-reveal].is-visible) .workflow-node,
+  :global(.js-reveal) :global([data-reveal].is-visible) .metric-panel {
+    animation: lift-in 460ms ease-out both;
+  }
+
+  :global(.js-reveal) :global([data-reveal].is-visible) .workflow-ring,
+  :global(.js-reveal) :global([data-reveal].is-visible) .iteration-loop {
+    animation: soft-pulse 900ms ease-out both;
+  }
+
+  .flow-card-b,
+  .deliverable-2,
+  .workflow-node-2,
+  .metric-panel:nth-child(2) { animation-delay: 70ms; }
+  .flow-card-c,
+  .deliverable-3,
+  .workflow-node-3 { animation-delay: 110ms; }
+  .deliverable-4,
+  .workflow-node-4 { animation-delay: 150ms; }
+  .deliverable-5,
+  .workflow-node-5 { animation-delay: 190ms; }
+  .deliverable-6,
+  .workflow-node-6 { animation-delay: 230ms; }
+
+
+  @keyframes tile-shine {
+    0% {
+      opacity: 0;
+      transform: translateX(-86%) rotate(5deg);
+    }
+    24% {
+      opacity: 0.88;
+    }
+    58% {
+      opacity: 0.48;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(86%) rotate(5deg);
+    }
+  }
+  @keyframes settle-chip {
+    from { opacity: 0.38; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes focus-in {
+    from { opacity: 0; filter: blur(2px); }
+    to { opacity: 1; filter: blur(0); }
+  }
+
+  @keyframes draw-line {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes lift-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ring-turn {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  @keyframes soft-pulse {
+    from { opacity: 0.55; scale: 0.96; }
+    to { opacity: 1; scale: 1; }
+  }
+
+  @media (max-width: 640px) {
+    .scene-visual {
+      min-height: 19rem;
+      transform: none;
+    }
+
+    .scene-visual-clarify,
+    .scene-visual-structure {
+      min-height: 22rem;
+    }
+
+    .clarify-stage,
+    .flow-stage,
+    .deliverable-stage,
+    .workflow-stage,
+    .improve-stage {
+      inset: 1rem;
+    }
+
+    .clarify-chip,
+    .deliverable-card,
+    .workflow-node,
+    .flow-card,
+    .flow-side,
+    .metric-panel,
+    .iteration-loop {
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      transform: none;
+    }
+
+    .clarify-core {
+      height: 5.5rem;
+      width: 5.5rem;
+      font-size: 0.95rem;
+    }
+
+    .clarify-chip {
+      max-width: 5.25rem;
+      padding: 0.45rem;
+      line-height: 1.2;
+      text-align: center;
+      white-space: normal;
+    }
+
+    .chip-1 { left: 0; top: 0; }
+    .chip-2 { right: 0; top: 0; }
+    .chip-3 { left: 0; top: 42%; }
+    .chip-4 { right: 0; top: 42%; }
+    .chip-5 { left: 0; bottom: 0; }
+    .chip-6 { right: 0; bottom: 0; }
+
+    .flow-card {
+      left: 50%;
+      right: auto;
+      width: min(13rem, 82%);
+      min-width: 0;
+      min-height: 3.55rem;
+      transform: translateX(-50%);
+    }
+
+    .flow-card-a { top: 0; }
+    .flow-card-b { top: 50%; transform: translate(-50%, -50%); }
+    .flow-card-c { top: auto; bottom: 0; }
+
+    .flow-line {
+      left: 50%;
+      width: 1px;
+      height: 3.4rem;
+      background: linear-gradient(180deg, rgba(200, 169, 107, 0.2), rgba(200, 169, 107, 0.75));
+      transform-origin: top;
+    }
+
+    .flow-line-1 { top: 4.2rem; left: 50%; }
+    .flow-line-2 { top: auto; right: auto; bottom: 4.2rem; left: 50%; }
+    .flow-side { display: none; }
+
+    .scene-visual-produce .deliverable-stage,
+    .scene-visual-automate .workflow-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: center;
+      gap: 0.55rem;
+    }
+
+    .scene-visual-produce .deliverable-card,
+    .scene-visual-automate .workflow-node {
+      position: static;
+      width: auto;
+      min-width: 0;
+      min-height: 3.15rem;
+      padding: 0.65rem 0.45rem;
+      line-height: 1.2;
+      text-align: center;
+      transform: none;
+    }
+
+    .workflow-hub,
+    .workflow-ring,
+    .workflow-stage::before,
+    .workflow-stage::after {
+      display: none;
+    }
+
+    .scene-visual-improve {
+      min-height: 20rem;
+    }
+
+    .metric-panel {
+      top: 0;
+      bottom: auto;
+      left: 0;
+      width: calc(50% - 0.35rem);
+      padding: 0.75rem;
+    }
+
+    .metric-panel:nth-child(2) {
+      right: 0;
+      left: auto;
+      bottom: auto;
+    }
+
+    .metric-panel strong {
+      font-size: 1.35rem;
+    }
+
+    .iteration-loop {
+      right: auto;
+      bottom: 0;
+      left: 50%;
+      top: auto;
+      height: 8.6rem;
+      width: 8.6rem;
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene-visual,
+    .scene-visual::before,
+    .scene-visual::after,
+    .scene-shine,
+    .clarify-chip,
+    .clarify-core,
+    .flow-card,
+    .flow-line,
+    .deliverable-card,
+    .workflow-node,
+    .workflow-hub,
+    .metric-panel,
+    .workflow-ring,
+    .iteration-loop {
+      transform: none;
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+

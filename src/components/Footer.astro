@@ -1,0 +1,27 @@
+---
+import { contact, resources } from "../data/contact";
+
+const { items = [] } = Astro.props;
+---
+
+<footer class="border-t border-line bg-midnight">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
+    <div>
+      <p class="font-display text-4xl font-bold text-gold">nr.</p>
+      <p class="mt-4 max-w-sm text-sm leading-7 text-ivory/58">Designer de systèmes éditoriaux, supports digitaux et usages IA appliqués.</p>
+    </div>
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-gold">Navigation</p>
+      <ul class="mt-4 grid gap-3">
+        {items.map((item) => <li><a class="text-sm text-ivory/64 hover:text-gold" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-gold">Contact</p>
+      <a class="mt-4 block text-sm text-ivory/64 hover:text-gold" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a class="mt-2 block text-sm text-ivory/64 hover:text-gold" href={`tel:${contact.phoneHref}`}>{contact.phoneDisplay}</a>
+      <a class="mt-2 block text-sm font-semibold text-gold hover:text-ivory" href={resources.cvPdf} download>Télécharger le CV</a>
+      <p class="mt-8 text-xs text-ivory/42">© 2026 nicolasraphael.fr</p>
+    </div>
+  </div>
+</footer>

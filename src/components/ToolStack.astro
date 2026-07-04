@@ -1,0 +1,14 @@
+﻿---
+import SkillPill from "./SkillPill.astro";
+const { tools = [] } = Astro.props;
+---
+
+<div class="surface-card p-6">
+  <p class="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-gold">Stack outils</p>
+  <div class="flex flex-wrap gap-2">
+    {tools.map((tool) => <SkillPill label={tool} />)}
+  </div>
+</div>
+
+
+

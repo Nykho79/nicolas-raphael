@@ -1,0 +1,46 @@
+﻿---
+const { items = [] } = Astro.props;
+---
+
+<ol class="relative grid gap-4 border-l border-line pl-5 md:border-l-0 md:pl-0 lg:grid-cols-2">
+  {items.map((item) => (
+    <li class="relative">
+      <div class="absolute -left-[1.82rem] top-6 h-3 w-3 border border-gold bg-midnight md:hidden"></div>
+      <article class="interactive-card group surface-card flex h-full flex-col p-5 hover:border-gold/70 focus-within:border-gold/70 sm:p-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-gold">{item.order}</span>
+          <span class="border border-lineDark bg-midnightSoft px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ivory/62">{item.period}</span>
+        </div>
+
+        <h3 class="mt-5 text-xl font-semibold leading-tight text-ivory">{item.role}</h3>
+
+        <dl class="mt-5 grid gap-4 text-sm md:grid-cols-2">
+          <div>
+            <dt class="meta-label-gold">Compétence acquise</dt>
+            <dd class="mt-2 leading-6 text-ivory/72">{item.skill}</dd>
+          </div>
+          <div>
+            <dt class="meta-label-gold">Preuve associée</dt>
+            <dd class="mt-2 leading-6 text-ivory/72">{item.proof}</dd>
+          </div>
+        </dl>
+
+        <div class="mt-5 border-t border-line pt-4">
+          <p class="meta-label">Transition logique</p>
+          <p class="mt-2 text-sm leading-6 text-ivory/72">{item.transition}</p>
+        </div>
+
+        {item.href && (
+          <a href={item.href} class="button-link mt-auto pt-5">
+            {item.linkLabel ?? "Voir le détail"}
+          </a>
+        )}
+      </article>
+    </li>
+  ))}
+</ol>
+
+
+
+
+

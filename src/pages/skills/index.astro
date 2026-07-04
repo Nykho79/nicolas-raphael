@@ -1,0 +1,34 @@
+﻿---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import SkillPill from "../../components/SkillPill.astro";
+import { navItems } from "../../data/site";
+
+const skills = await getCollection("skills");
+---
+
+<BaseLayout title="Compétences - Nicolas Raphaël">
+  <Navbar items={navItems} />
+  <main class="section-shell-lg">
+    <SectionHeader tag="h1" label="Compétences" title="Des compétences reliées à des livrables." text="Chaque compétence est documentée par des outils, des livrables et des projets associés." />
+    <div class="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
+      {skills.map((skill) => (
+        <a href={`/skills/${skill.slug}/`} class="group surface-card-link p-6 hover:bg-midnightSoft">
+          <h2 class="text-2xl font-semibold text-ivory">{skill.data.title}</h2>
+          <p class="mt-4 text-sm leading-7 text-ivory/66">{skill.data.summary}</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {skill.data.tools.map((tool) => <SkillPill label={tool} />)}
+          </div>
+          <p class="mt-auto pt-8 text-sm font-semibold text-gold transition duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">Voir la compétence</p>
+        </a>
+      ))}
+    </div>
+  </main>
+  <Footer items={navItems} />
+</BaseLayout>
+
+
+

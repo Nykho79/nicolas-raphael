@@ -1,0 +1,17 @@
+﻿---
+const { items = [] } = Astro.props;
+---
+
+<ol class="grid gap-6 lg:grid-cols-5">
+  {items.map((item) => (
+    <li class="relative border-t border-line pt-6">
+      <span class="-mt-[31px] block h-3 w-3 bg-gold"></span>
+      <p class="mt-7 font-mono text-xs text-ivory/50">{item.step}</p>
+      <h3 class="mt-3 text-xl font-semibold text-ivory">{item.title}</h3>
+      <p class="mt-3 text-sm leading-7 text-ivory/62">{item.text}</p>
+    </li>
+  ))}
+</ol>
+
+
+

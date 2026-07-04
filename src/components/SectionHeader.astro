@@ -1,0 +1,14 @@
+﻿---
+const { label, title, text, align = "left", tag = "h2" } = Astro.props;
+const alignment = align === "center" ? "mx-auto text-center" : "";
+const Tag = tag;
+---
+
+<div class={`max-w-3xl ${alignment}`}>
+  {label && <p class="mb-4 font-mono text-xs font-medium uppercase tracking-[0.22em] text-gold">{label}</p>}
+  <Tag class="font-display text-3xl font-semibold leading-tight text-balance text-ivory sm:text-5xl">{title}</Tag>
+  {text && <p class="mt-5 text-base leading-8 text-ivory/68 sm:text-lg">{text}</p>}
+</div>
+
+
+

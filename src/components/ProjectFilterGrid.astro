@@ -1,0 +1,126 @@
+---
+import ProfessionalProjectCard from "./ProfessionalProjectCard.astro";
+
+const { projects = [], filters = [], compact = true } = Astro.props;
+---
+
+<div class="project-filter-module" data-project-filter-module>
+  <div class="border-y border-line py-5">
+    <div class="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-start">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-gold">Filtrer par compétence démontrée</p>
+        <p class="mt-2 text-sm leading-6 text-ivory/62">Chaque filtre affiche les projets qui prouvent concrètement la compétence sélectionnée.</p>
+      </div>
+
+      <div class="lg:max-w-4xl">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets par compétence démontrée">
+          <button
+            type="button"
+            class="project-filter is-active border border-gold/70 bg-gold/12 px-3 py-2 text-xs font-semibold text-gold transition hover:border-gold hover:bg-gold/16 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-4 focus:ring-offset-midnight motion-reduce:transition-none sm:px-4 sm:text-sm"
+            data-project-filter="all"
+            data-filter-label="Tout voir"
+            aria-pressed="true"
+          >
+            Tout voir
+          </button>
+          {filters.map((filter) => (
+            <button
+              type="button"
+              class="project-filter border border-line px-3 py-2 text-xs font-semibold text-ivory/76 transition hover:border-gold/70 hover:bg-midnightSoft hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-4 focus:ring-offset-midnight motion-reduce:transition-none sm:px-4 sm:text-sm"
+              data-project-filter={filter.id}
+              data-filter-label={filter.label}
+              aria-pressed="false"
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+        <div class="mt-4 flex flex-col gap-2 text-xs text-ivory/58 sm:flex-row sm:items-center sm:justify-between">
+          <p class="font-mono uppercase tracking-[0.16em]">Filtre actif : <span class="text-gold" data-project-filter-active>Tout voir</span></p>
+          <p class="font-mono uppercase tracking-[0.16em]" data-project-filter-status aria-live="polite">{projects.length} projets affichés</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-10 grid items-stretch gap-6 xl:grid-cols-2" data-project-grid>
+    {projects.map((project) => <ProfessionalProjectCard project={project} compact={compact} />)}
+  </div>
+
+  <p class="mt-8 border border-line bg-midnightSoft p-5 text-sm leading-7 text-ivory/68" data-project-filter-empty hidden>
+    Aucun projet n'est associé à ce filtre pour le moment. Utilise "Tout voir" pour revenir à l'ensemble des preuves.
+  </p>
+</div>
+
+<script>
+  function initProjectFilters() {
+    const filterModules = Array.from(document.querySelectorAll("[data-project-filter-module]"));
+    const activeClasses = ["border-gold/70", "bg-gold/12", "text-gold"];
+    const inactiveClasses = ["border-line", "text-ivory/76"];
+
+    function setButtonState(buttons, activeButton) {
+      buttons.forEach((button) => {
+        const isActive = button === activeButton;
+        button.setAttribute("aria-pressed", String(isActive));
+        activeClasses.forEach((className) => button.classList.toggle(className, isActive));
+        inactiveClasses.forEach((className) => button.classList.toggle(className, !isActive));
+        button.classList.toggle("is-active", isActive);
+      });
+    }
+
+    function formatProjectCount(count) {
+      return `${count} projet${count > 1 ? "s" : ""} affiché${count > 1 ? "s" : ""}`;
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    filterModules.forEach((module) => {
+      if (module.getAttribute("data-project-filter-ready") === "true") return;
+      module.setAttribute("data-project-filter-ready", "true");
+
+      const buttons = Array.from(module.querySelectorAll("[data-project-filter]"));
+      const cards = Array.from(module.querySelectorAll(".project-card"));
+      const status = module.querySelector("[data-project-filter-status]");
+      const activeLabel = module.querySelector("[data-project-filter-active]");
+      const empty = module.querySelector("[data-project-filter-empty]");
+
+      function applyFilter(activeFilter, activeButton) {
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cardFilters = (card.getAttribute("data-filters") ?? "").split(/\s+/).filter(Boolean);
+          const isVisible = activeFilter === "all" || cardFilters.includes(activeFilter);
+
+          card.hidden = !isVisible;
+          card.classList.toggle("is-filtered-out", !isVisible);
+          card.style.display = isVisible ? "" : "none";
+          card.classList.remove("animate-filter-in");
+
+          if (isVisible) {
+            visibleCount += 1;
+            if (!reduceMotion) {
+              window.requestAnimationFrame(() => card.classList.add("animate-filter-in"));
+            }
+          }
+        });
+
+        if (status) status.textContent = formatProjectCount(visibleCount);
+        if (activeLabel) activeLabel.textContent = activeButton.getAttribute("data-filter-label") ?? "Tout voir";
+        if (empty) empty.toggleAttribute("hidden", visibleCount > 0);
+        setButtonState(buttons, activeButton);
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          applyFilter(button.getAttribute("data-project-filter") ?? "all", button);
+        });
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initProjectFilters, { once: true });
+  } else {
+    initProjectFilters();
+  }
+</script>

@@ -1,0 +1,294 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import HeroSection from "../components/HeroSection.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import ExpertiseCard from "../components/ExpertiseCard.astro";
+import ProcessTimeline from "../components/ProcessTimeline.astro";
+import SkillPill from "../components/SkillPill.astro";
+import SkillProofGrid from "../components/SkillProofGrid.astro";
+import ProjectFilterGrid from "../components/ProjectFilterGrid.astro";
+import IntentNavigation from "../components/IntentNavigation.astro";
+import JourneyTimeline from "../components/JourneyTimeline.astro";
+import CTASection from "../components/CTASection.astro";
+import ContactForm from "../components/ContactForm.astro";
+import Footer from "../components/Footer.astro";
+import { metrics, navItems, process, skills } from "../data/site";
+import { skillProofs } from "../data/skillProofs";
+import { additionalProjectCards, toProfessionalProjectCard } from "../data/projectCards";
+import { projectSkillFilters } from "../data/projectFilters";
+import { resources } from "../data/contact";
+import { journeySteps } from "../data/journey";
+const projectEntries = await getCollection("projects");
+const professionalProjectCards = [
+  ...projectEntries
+    .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year)
+    .map((project) => toProfessionalProjectCard(project)),
+  ...additionalProjectCards,
+];
+
+const skillEntries = await getCollection("skills");
+const skillOrder = [
+  "marketing-digital-offres",
+  "formation-digitale",
+  "ia-appliquee",
+  "wordpress-no-code",
+  "contenus-ecriture",
+  "accompagnement-independants",
+  "service-client-management-operations",
+];
+const featuredSkills = skillEntries
+  .sort((a, b) => skillOrder.indexOf(a.slug) - skillOrder.indexOf(b.slug))
+  .map((skill) => ({
+    title: skill.data.title,
+    description: skill.data.summary,
+    meta: skill.data.deliverables.slice(0, 3).join(" / "),
+    href: `/skills/${skill.slug}/`,
+  }));
+
+const labEntries = await getCollection("lab");
+const featuredLabEntries = labEntries.slice(0, 3).map((entry) => ({
+  title: entry.data.title,
+  summary: entry.data.summary,
+  type: entry.data.type,
+  status: entry.data.status,
+  href: `/lab/${entry.slug}/`,
+  screenshot: entry.data.screenshots[0],
+}));
+
+const quickRead = [
+  ["Profil", "Marketing digital, formation digitale, IA appliquée, WordPress/no-code, contenus et accompagnement d'indépendants."],
+  ["Livrables", "Pages, tunnels, formations, workbooks, diagnostics, contenus, workflows, assistants IA et prototypes simples."],
+  ["Preuves", "Massage Lazarus, HumanLab, applications IA, mentorat LiveMentor, chaîne YouTube, livre publié et parcours hôtelier."],
+];
+
+const targetRoles = [
+  "Chargé marketing digital",
+  "Content manager",
+  "Concepteur pédagogique",
+  "Formateur IA",
+  "Chef de projet digital",
+  "Responsable outils digitaux",
+  "Consultant freelance",
+];
+
+const deliveryAreas = [
+  ["Marketing & offres", "Clarifier une promesse, structurer une page, traiter les objections et créer un parcours de conversion simple."],
+  ["Pédagogie", "Transformer une expertise en modules, supports, workbooks, scripts et progression exploitable."],
+  ["Contenus", "Écrire pour expliquer, vendre, transmettre, documenter ou préparer une relation commerciale."],
+  ["IA & automatisation", "Cadrer des assistants, prompts, diagnostics et workflows utiles avec des limites explicites."],
+  ["UX & structure", "Hiérarchiser l'information, rendre un parcours lisible et faciliter la décision."],
+];
+const intentItems = [
+  {
+    id: "profil-rapide",
+    order: "01",
+    audience: "Recruteur",
+    title: "Comprendre mon profil rapidement",
+    summary: "Positionnement, livrables, postes compatibles et lecture en moins de deux minutes.",
+    href: "#profil",
+  },
+  {
+    id: "preuves-projets",
+    order: "02",
+    audience: "Preuves",
+    title: "Voir mes projets et preuves",
+    summary: "Cas concrets, problèmes traités, livrables produits, outils et compétences démontrées.",
+    href: "#projets",
+  },
+  {
+    id: "competences",
+    order: "03",
+    audience: "Client",
+    title: "Vérifier mes compétences",
+    summary: "Compétences reliées à des projets, livrables et preuves exploitables.",
+    href: "#competences",
+  },
+  {
+    id: "parcours",
+    order: "04",
+    audience: "Partenaire",
+    title: "Comprendre mon parcours",
+    summary: "Progression de l'hôtellerie vers les systèmes digitaux, sans lecture dispersée.",
+    href: "#parcours",
+  },
+  {
+    id: "contact-mission",
+    order: "05",
+    audience: "Mission",
+    title: "Me contacter pour une mission",
+    summary: "Accès direct au formulaire pour un poste, une mission freelance ou un projet à cadrer.",
+    href: "#contact",
+  },
+];
+---
+
+<BaseLayout>
+  <Navbar items={navItems} />
+  <main>
+    <HeroSection
+      title="Marketing digital, formation et IA appliquée pour structurer des projets digitaux."
+      text="Je conçois des supports concrets pour rendre une offre, une expertise ou un parcours plus clair : pages web, tunnels, contenus, formations, workbooks, diagnostics, workflows no-code et outils IA appliqués."
+      primaryCta={{ label: "Voir les preuves", href: "#projets" }}
+      secondaryCta={{ label: "Me contacter", href: "#contact" }}
+      portrait={{ src: "/images/nicolas-raphael.webp", alt: "Portrait de Nicolas Raphaël" }}
+      metrics={metrics.map((metric) => ({ value: metric.value, label: metric.label }))}
+    />
+
+    <section id="profil" class="section-shell">
+      <SectionHeader
+        label="Lecture rapide"
+        title="Un profil hybride, avec un fil conducteur clair."
+        text="Mon travail consiste à transformer une matière complexe en système utilisable : une offre plus lisible, une formation mieux structurée, un contenu plus clair, un parcours client plus fluide ou un outil IA mieux cadré."
+      />
+      <div class="mt-10 grid gap-4 lg:grid-cols-3">
+        {quickRead.map(([title, text]) => (
+          <article class="surface-card p-6">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-gold">{title}</p>
+            <p class="mt-4 text-base leading-7 text-ivory/74">{text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 border border-line bg-midnightSoft p-6">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-gold">Postes et missions compatibles</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {targetRoles.map((role) => <SkillPill label={role} />)}
+        </div>
+        <a class="button-secondary mt-6 inline-flex px-4" href={resources.cvPdf} download>Télécharger le CV</a>
+      </div>
+    </section>
+
+    <section id="intentions" class="border-y border-line bg-midnightSoft/70">
+      <IntentNavigation items={intentItems} />
+    </section>
+
+    <section id="projets" class="section-shell">
+      <SectionHeader
+        label="Preuves"
+        title="Des projets présentés comme preuves de compétences."
+        text="Chaque cas montre une contribution concrète : structurer une offre, produire des supports, concevoir un parcours, créer des contenus, cadrer des usages IA ou rendre une expertise plus exploitable."
+      />
+      <div class="mt-10">
+        <ProjectFilterGrid projects={professionalProjectCards} filters={projectSkillFilters} compact />
+      </div>
+    </section>
+
+    <section id="parcours" class="section-shell">
+      <SectionHeader
+        label="Cohérence du parcours"
+        title="Une progression du terrain vers les systèmes digitaux."
+        text="La timeline montre comment les expériences de service, management, pratique métier, pédagogie, mentorat, accompagnement et IA convergent vers un positionnement en marketing digital, formation digitale, UX et projets digitaux."
+      />
+      <div class="mt-10">
+        <JourneyTimeline items={journeySteps} />
+      </div>
+    </section>
+
+    <section class="section-shell">
+      <SectionHeader
+        label="Ce que je sais produire"
+        title="Des compétences reliées à des livrables."
+        text="Le site ne cherche pas à lister des outils pour eux-mêmes. Chaque compétence doit mener à un support, un parcours, un contenu, une page ou un outil utilisable."
+      />
+      <div class="mt-10 grid gap-4 lg:grid-cols-5">
+        {deliveryAreas.map(([title, text]) => (
+          <article class="surface-card p-5">
+            <h2 class="text-lg font-semibold text-ivory">{title}</h2>
+            <p class="mt-3 text-sm leading-7 text-ivory/62">{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="competences" class="section-shell">
+      <SectionHeader
+        label="Preuves par compétence"
+        title="Ce que chaque compétence démontre concrètement."
+        text="Ce module relie les compétences aux projets, livrables et résultats qui les rendent crédibles. L'objectif est de vérifier rapidement ce qui a été produit, pas seulement de lire une liste de savoir-faire."
+      />
+      <div class="mt-10">
+        <SkillProofGrid items={skillProofs} />
+      </div>
+    </section>
+    <section id="expertises" class="section-shell">
+      <div class="mb-10 flex items-end justify-between gap-8">
+        <SectionHeader label="Expertises" title="Approfondir par compétence." />
+        <a class="button-link hidden md:inline-flex" href="/skills/">Tout voir</a>
+      </div>
+      <div class="grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+        {featuredSkills.slice(0, 6).map((expertise, index) => <ExpertiseCard {...expertise} index={index} />)}
+      </div>
+    </section>
+
+    <section class="section-shell">
+      <SectionHeader
+        label="Méthode"
+        title="Clarifier, structurer, produire, tester, simplifier."
+        text="Cette méthode sert autant une page de vente qu'une formation, un diagnostic, une séquence email ou un assistant IA : partir du besoin, organiser l'information et produire un livrable exploitable."
+      />
+      <div class="mt-12">
+        <ProcessTimeline items={process} />
+      </div>
+    </section>
+
+    <section id="lab" class="border-y border-line bg-midnightSoft">
+      <div class="section-shell">
+        <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <SectionHeader
+              label="Lab IA"
+              title="Des prototypes IA pour soutenir des usages concrets."
+              text="Le Lab complète les projets principaux : il documente des assistants, diagnostics et workflows conçus pour produire, analyser, prioriser ou préparer un accompagnement."
+            />
+            <div class="mt-8 flex flex-wrap gap-2">
+              {skills.map((skill) => <SkillPill label={skill} />)}
+            </div>
+            <a class="button-secondary mt-8 px-4" href="/lab/">Explorer le Lab IA</a>
+          </div>
+          <div class="grid gap-5 md:grid-cols-3">
+            {featuredLabEntries.map((entry) => (
+              <a href={entry.href} class="group surface-card-link p-4 hover:bg-midnightSoft">
+                {entry.screenshot ? <img class="aspect-video w-full border border-lineDark object-cover flex-shrink-0" src={entry.screenshot.src} alt={entry.screenshot.alt} loading="lazy" /> : null}
+                <div class="flex flex-col flex-1 mt-4">
+                  <p class="font-mono text-xs uppercase tracking-[0.18em] text-gold">{entry.type} / {entry.status}</p>
+                  <h3 class="mt-3 text-lg font-semibold text-ivory">{entry.title}</h3>
+                  <p class="mt-3 text-sm leading-6 text-ivory/70 mb-4">{entry.summary}</p>
+                  <p class="mt-auto text-sm font-semibold text-gold transition duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">Ouvrir l'entrée</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CTASection
+      title="Vous voulez évaluer une collaboration ou un poste ?"
+      text="Le plus simple est de partir d'un besoin concret : offre à clarifier, contenus à structurer, formation à construire, parcours client à améliorer, outil IA à cadrer ou projet digital à rendre plus lisible."
+      cta={{ label: "Me contacter", href: "#contact" }}
+    />
+
+    <section class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+      <SectionHeader label="Contact" title="Un premier échange pour cadrer le besoin." text="Recrutement, mission freelance, partenariat ou projet à structurer : je peux vous répondre à partir d'un contexte, d'un objectif et des livrables attendus." />
+      <ContactForm />
+    </section>
+  </main>
+  <Footer items={navItems} />
+</BaseLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

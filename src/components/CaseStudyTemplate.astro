@@ -1,0 +1,173 @@
+---
+import SkillPill from "./SkillPill.astro";
+
+const { caseStudy, externalLinks = [] } = Astro.props;
+
+const overview = [
+  ["Contexte", caseStudy.context],
+  ["Problème initial", caseStudy.initialProblem],
+  ["Objectif", caseStudy.objective],
+  ["Mon rôle", caseStudy.role],
+];
+
+function getYouTubeEmbedUrl(url) {
+  if (!url) return null;
+
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace("www.", "");
+    const videoId = host === "youtu.be" ? parsed.pathname.slice(1) : parsed.searchParams.get("v");
+
+    if (!videoId || !["youtube.com", "m.youtube.com", "youtu.be"].includes(host)) {
+      return null;
+    }
+
+    return `https://www.youtube-nocookie.com/embed/${videoId}`;
+  } catch {
+    return null;
+  }
+}
+
+const documentedVisualProofs = caseStudy.visualProofs.filter((proof) => proof.media || getYouTubeEmbedUrl(proof.linkUrl));
+---
+
+<section class="section-shell">
+  <div class="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
+    <aside class="surface-card-strong p-6 lg:sticky lg:top-28">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold">Résumé court</p>
+      <p class="mt-5 text-lg leading-8 text-ivory/78">{caseStudy.summaryShort}</p>
+      {externalLinks.length > 0 && (
+        <div class="mt-6 border-t border-line pt-5">
+          <p class="meta-label">Liens disponibles</p>
+          <div class="mt-3 grid gap-2">
+            {externalLinks.map((link) => (
+              <a class="button-link" href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+            ))}
+          </div>
+        </div>
+      )}
+    </aside>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      {overview.map(([title, text]) => (
+        <article class="surface-card p-5">
+          <h2 class="meta-label-gold">{title}</h2>
+          <p class="mt-3 text-sm leading-7 text-ivory/72">{text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-line bg-midnightSoft/70">
+  <div class="section-shell">
+    <div class="max-w-3xl">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold">Stratégie</p>
+      <h2 class="mt-4 font-display text-3xl font-semibold leading-tight text-ivory sm:text-5xl">Comment le projet a été structuré.</h2>
+    </div>
+    <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {caseStudy.strategy.map((item, index) => (
+        <article class="surface-card p-5">
+          <p class="font-mono text-xs text-gold">0{index + 1}</p>
+          <h3 class="mt-4 text-xl font-semibold leading-tight text-ivory">{item.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-ivory/70">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section-shell">
+  <div class="grid gap-6 lg:grid-cols-3">
+    <article class="surface-card p-6">
+      <p class="meta-label-gold">Livrables produits</p>
+      <ul class="mt-5 grid gap-3 text-sm leading-7 text-ivory/72">
+        {caseStudy.deliverables.map((item) => <li class="border-t border-line pt-3">{item}</li>)}
+      </ul>
+    </article>
+    <article class="surface-card p-6">
+      <p class="meta-label-gold">Outils utilisés</p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        {caseStudy.tools.map((tool) => <SkillPill label={tool} />)}
+      </div>
+    </article>
+    <article class="surface-card p-6">
+      <p class="meta-label-gold">Compétences démontrées</p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        {caseStudy.skills.map((skill) => <SkillPill label={skill} />)}
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section-shell">
+  <div class="mb-10 max-w-3xl">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold">Preuves visuelles</p>
+    <h2 class="mt-4 font-display text-3xl font-semibold leading-tight text-ivory sm:text-5xl">Des traces concrètes, pas seulement une description.</h2>
+    <p class="mt-5 text-base leading-8 text-ivory/68">Chaque preuve indique ce qu'elle montre et le type de support disponible.</p>
+  </div>
+  <div class="grid gap-6 lg:grid-cols-2">
+    {documentedVisualProofs.map((proof) => {
+      const youtubeEmbedUrl = getYouTubeEmbedUrl(proof.linkUrl);
+
+      return (
+        <article class="surface-card overflow-hidden">
+          {proof.media ? (
+            <img src={proof.media.src} alt={proof.media.alt} class="aspect-video w-full border-b border-line object-cover" loading="lazy" />
+          ) : youtubeEmbedUrl ? (
+            <iframe
+              class="aspect-video w-full border-b border-line bg-midnightSoft"
+              src={youtubeEmbedUrl}
+              title={proof.title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          ) : null}
+          <div class="p-5">
+          <span class="badge-gold">{proof.type}</span>
+          <h3 class="mt-4 text-xl font-semibold leading-tight text-ivory">{proof.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-ivory/70">{proof.description}</p>
+          {proof.linkUrl && proof.linkLabel && (
+            <a class="button-link mt-5" href={proof.linkUrl} target="_blank" rel="noreferrer">{proof.linkLabel}</a>
+          )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<section class="section-shell">
+  <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+    <article class="surface-card p-6">
+      <p class="meta-label-gold">Résultats ou indicateurs</p>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        {caseStudy.results.map((metric) => (
+          <div class="border border-line bg-midnight p-5">
+            <p class="font-display text-3xl text-gold">{metric.value}</p>
+            <h3 class="mt-3 text-base font-semibold text-ivory">{metric.label}</h3>
+            {metric.detail && <p class="mt-2 text-sm leading-6 text-ivory/62">{metric.detail}</p>}
+          </div>
+        ))}
+      </div>
+    </article>
+
+    <article class="surface-card p-6">
+      <p class="meta-label-gold">Limites ou améliorations possibles</p>
+      <ul class="mt-6 grid gap-3 text-sm leading-7 text-ivory/72">
+        {caseStudy.limitations.map((item) => <li class="border-t border-line pt-3">{item}</li>)}
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="border-y border-line bg-midnightSoft">
+  <div class="section-shell">
+    <div class="max-w-4xl">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold">Conclusion</p>
+      <h2 class="mt-4 font-display text-3xl font-semibold leading-tight text-ivory sm:text-5xl">Ce que ce projet prouve.</h2>
+      <p class="mt-6 text-lg leading-8 text-ivory/74">{caseStudy.conclusion}</p>
+    </div>
+  </div>
+</section>

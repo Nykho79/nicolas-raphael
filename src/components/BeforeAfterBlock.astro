@@ -1,0 +1,18 @@
+﻿---
+const { before = "Avant", after = "Après" } = Astro.props;
+---
+
+<div class="grid overflow-hidden border border-line bg-midnight/60 md:grid-cols-2">
+  <div class="min-h-64 bg-ivory/8 p-6">
+    <p class="font-mono text-xs uppercase tracking-[0.18em] text-ivory/48">{before}</p>
+    <p class="mt-24 max-w-xs text-2xl font-semibold leading-tight text-ivory/72">Messages dispersés, structure floue, preuves difficiles à lire.</p>
+  </div>
+  <div class="min-h-64 border-t border-line bg-[linear-gradient(135deg,rgba(200,169,107,0.20),rgba(175,208,186,0.10))] p-6 md:border-l md:border-t-0">
+    <p class="font-mono text-xs uppercase tracking-[0.18em] text-gold">{after}</p>
+    <p class="mt-24 max-w-xs text-2xl font-semibold leading-tight text-ivory">Offre clarifiée, livrables visibles, parcours de lecture net.</p>
+  </div>
+</div>
+
+
+
+

@@ -1,0 +1,33 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import JourneyTimeline from "../components/JourneyTimeline.astro";
+import { navItems } from "../data/site";
+import { journeySteps } from "../data/journey";
+---
+
+<BaseLayout title="Parcours - Nicolas Raphaël">
+  <Navbar items={navItems} />
+  <main>
+    <section class="section-shell-lg">
+      <SectionHeader
+        tag="h1"
+        label="Parcours"
+        title="Une progression du terrain vers les systèmes digitaux."
+        text="Le parcours relie service client, management, expertise métier, pédagogie, accompagnement, projets entrepreneuriaux et IA appliquée. Chaque étape explique une compétence acquise, une preuve associée et la transition vers le positionnement actuel."
+      />
+      <div class="mt-14">
+        <JourneyTimeline items={journeySteps} />
+      </div>
+      <div class="mt-14 max-w-3xl border-l-2 border-gold bg-midnightSoft p-8">
+        <p class="font-display text-3xl leading-tight text-ivory">Le point commun : transformer une expérience humaine ou métier en parcours clair, en contenu utile et en système opérationnel.</p>
+      </div>
+    </section>
+  </main>
+  <Footer items={navItems} />
+</BaseLayout>
+
+
+

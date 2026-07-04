@@ -1,0 +1,30 @@
+---
+import { contact, resources } from "../data/contact";
+---
+
+<div id="contact" class="border border-lineDark bg-ivory p-6 text-graphite shadow-soft" aria-label="Contact direct">
+  <div class="border-b border-lineDark pb-5">
+    <p class="text-xs font-bold uppercase tracking-[0.16em] text-graphite/60">Contact direct</p>
+    <h3 class="mt-3 text-2xl font-semibold leading-tight text-graphite">Échanger sans formulaire.</h3>
+    <p class="mt-3 text-sm leading-7 text-graphite/70">
+      Pour un recrutement, une mission freelance ou un projet à cadrer, le plus fiable est de me contacter directement par email ou WhatsApp.
+    </p>
+  </div>
+
+  <div class="mt-6 grid gap-3">
+    <a class="bg-gold px-5 py-4 text-sm font-bold text-graphite transition hover:bg-midnight hover:text-ivory focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-4 focus:ring-offset-ivory" href={`mailto:${contact.email}?subject=Contact%20depuis%20le%20portfolio%20Nicolas%20Rapha%C3%ABl`}>
+      Envoyer un email
+      <span class="mt-1 block text-xs font-semibold opacity-75">{contact.email}</span>
+    </a>
+
+    <a class="border border-lineDark px-5 py-4 text-sm font-bold text-graphite transition hover:border-gold hover:bg-midnight hover:text-ivory focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-4 focus:ring-offset-ivory" href={contact.whatsappHref} target="_blank" rel="noreferrer">
+      Écrire sur WhatsApp
+      <span class="mt-1 block text-xs font-semibold opacity-75">{contact.phoneDisplay}</span>
+    </a>
+
+    <a class="border border-lineDark px-5 py-4 text-sm font-bold text-graphite transition hover:border-gold hover:bg-midnight hover:text-ivory focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-4 focus:ring-offset-ivory" href={resources.cvPdf} download>
+      Télécharger le CV
+      <span class="mt-1 block text-xs font-semibold opacity-75">PDF</span>
+    </a>
+  </div>
+</div>

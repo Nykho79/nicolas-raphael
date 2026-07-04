@@ -1,0 +1,36 @@
+﻿---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import SkillPill from "../../components/SkillPill.astro";
+import { navItems } from "../../data/site";
+
+const entries = await getCollection("lab");
+---
+
+<BaseLayout title="Lab IA - Nicolas Raphaël">
+  <Navbar items={navItems} />
+  <main class="section-shell-lg">
+    <SectionHeader tag="h1" label="Lab IA" title="Des expérimentations documentées." text="Le Lab rassemble prompts, workflows, prototypes et ateliers avec leurs outils, statuts et apprentissages." />
+    <div class="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
+      {entries.map((entry) => (
+        <a href={`/lab/${entry.slug}/`} class="group surface-card-link overflow-hidden p-6 hover:bg-midnightSoft">
+          {entry.data.screenshots[0] ? <img class="aspect-video w-full shrink-0 border border-lineDark object-cover" src={entry.data.screenshots[0].src} alt={entry.data.screenshots[0].alt} loading="lazy" /> : null}
+          <p class="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-gold">{entry.data.type} / {entry.data.status}</p>
+          <h2 class="mt-5 text-2xl font-semibold text-ivory">{entry.data.title}</h2>
+          <p class="mt-4 text-sm leading-7 text-ivory/66">{entry.data.summary}</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {entry.data.tools.map((tool) => <SkillPill label={tool} />)}
+          </div>
+          <p class="mt-auto pt-8 text-sm font-semibold text-gold transition duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">Ouvrir l'entrée</p>
+        </a>
+      ))}
+    </div>
+  </main>
+  <Footer items={navItems} />
+</BaseLayout>
+
+
+

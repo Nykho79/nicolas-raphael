@@ -1,0 +1,25 @@
+﻿---
+const { items = [], cta = "Discuter d'un projet" } = Astro.props;
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-midnight/88 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8" aria-label="Navigation principale">
+    <a href="/" class="font-display text-2xl font-bold tracking-normal text-gold" aria-label="Accueil nicolasraphael.fr">nr.</a>
+    <div class="hidden items-center gap-7 md:flex">
+      {items.map((item) => (
+        <a class="text-sm font-medium text-ivory/74 transition hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-4 focus:ring-offset-midnight" href={item.href}>
+          {item.label}
+        </a>
+      ))}
+    </div>
+    <a href="#contact" class="button-secondary border-gold/60 px-3 py-2 text-gold hover:bg-gold hover:text-graphite sm:px-4">
+      <span class="hidden sm:inline">{cta}</span>
+      <span class="sm:hidden">Contact</span>
+    </a>
+  </nav>
+</header>
+
+
+
+
+
